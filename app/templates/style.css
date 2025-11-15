@@ -1,0 +1,133 @@
+/* --- 1. Configurações Globais e Body --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Layout mais fácil */
+}
+
+html, body {
+    height: 100%; /* Garante que o body ocupe a tela inteira */
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f6; /* Um cinza bem claro para o fundo */
+    color: #333;
+    line-height: 1.6;
+    
+    /* Configuração para o footer ficar sempre embaixo */
+    display: flex;
+    flex-direction: column;
+}
+
+a {
+    color: #007bff; /* Cor padrão para links */
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+/* --- 2. Cabeçalho (Header) --- */
+/* Alvo: <header> */
+header {
+    display: flex;
+    justify-content: space-between; /* Joga o logo para a esquerda e o usuário para a direita */
+    align-items: center;
+    padding: 1rem 2.5rem;
+    background-color: #ffffff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid #ddd;
+    width: 100%;
+}
+
+/* Alvo: <h1> dentro do <header> */
+header h1 {
+    font-size: 1.5rem;
+    color: #2c3e50; /* Um azul-escuro/cinza */
+    font-weight: 600;
+}
+
+/* Alvo: <div> dentro do <header> (que segura o login/logout) */
+header div {
+    font-size: 0.9rem;
+    color: #555;
+    display: flex;
+    align-items: center;
+}
+
+/* Alvo: <span> dentro do <div> do <header> */
+header div span {
+    margin-right: 15px; /* Espaço entre "Olá, user!" e "Sair" */
+}
+
+/* Alvo: <a> dentro do <div> do <header> */
+header div a {
+    font-weight: bold;
+    margin-left: 8px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+/* Link de "Sair" */
+header div a[href*="logout"] {
+    color: #e74c3c; /* Vermelho */
+    border-color: #e74c3c;
+}
+header div a[href*="logout"]:hover {
+    background-color: #e74c3c;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* Links de "Entrar" e "Registrar-se" */
+header div a[href*="login"],
+header div a[href*="register"] {
+    color: #007bff;
+    border-color: #007bff;
+}
+header div a[href*="login"]:hover,
+header div a[href*="register"]:hover {
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+}
+
+/* O <hr> que você tinha no HTML não é mais necessário com a borda/sombra */
+header hr {
+    display: none;
+}
+
+
+/* --- 3. Conteúdo Principal (Main) --- */
+/* Alvo: <main> */
+/* É aqui que o {% block content %} será renderizado */
+main {
+    /* Define o layout de "card" centralizado */
+    width: 100%;
+    max-width: 960px; /* Limita a largura do conteúdo */
+    margin: 2.5rem auto; /* Centraliza na página (auto) e dá espaço do header (2.5rem) */
+    padding: 2.5rem;
+    background-color: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+
+    /* Isso faz o 'main' crescer e empurrar o 'footer' para baixo */
+    flex: 1; 
+}
+
+/* --- 4. Rodapé (Footer) --- */
+/* Alvo: <footer> */
+footer {
+    width: 100%;
+    padding: 1.5rem 2.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #888;
+    background-color: #f9f9f9;
+    border-top: 1px solid #eee;
+    /* margin-top: auto; (Não é mais necessário com o flex: 1 no main) */
+}

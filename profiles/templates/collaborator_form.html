@@ -1,0 +1,16 @@
+{% extends 'base.html'%}
+
+{% block content %}
+    <h2>Preencha as informações abaixo:</h2>
+        <form method="POST">
+            {% csrf_token %}
+            <table>
+                {{ form.as_table }}
+            </table>
+
+            <button type="submit">Cadastrar</button>
+
+        </form>
+        <br>
+        <a href="{% url 'collaborator-list'%}">Cancelar e Voltar</a>
+{% endblock %}

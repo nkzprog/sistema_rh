@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h2>Detalhes do Colaborador</h2>
+    <p><strong>Nome Completo: </strong>{{ object.full_name }}</p>
+    <p><strong>Cargo: </strong>{{ object.job_title }}</p>
+    <p><strong>Departamento: </strong>{{ object.department }}</p>
+    <p><strong>Data de ínicio: </strong>{{ object.start_date }}</p>
+    <p><strong>Biografia: </strong>{{ object.bio }}</p>
+    <br>
+    <a href="{% url 'collaborator-list'%}" class="button">Voltar</a>  
+    <a href="{% url 'collaborator-create'%}" class="button">Cadastrar Novo Colaborador</a>  
+    <a href="{% url 'collaborator-update' pk=object.pk %}" class="button">Editar</a>  
+    <a href="{% url 'collaborator-delete' pk=object.pk %}" class="button-delete">Excluir</a>
+{% endblock %}

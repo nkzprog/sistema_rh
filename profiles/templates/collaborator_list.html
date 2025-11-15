@@ -1,0 +1,12 @@
+{% extends 'base.html'%}
+
+{% block content %}
+    <h2>Lista de Colaboradores ConnectaHub</h2>
+    <ul>
+        {% for person in collaborators %}
+            <li><a href="{% url 'collaborator-detail' pk=person.pk %}"><strong>{{ person.full_name }}</strong> - {{ person.job_title}}</a></li><br>
+        {% endfor %}
+    </ul> 
+    <!--<a href="{% url 'collaborator-create' %}"><button>Cadastrar novo Colaborador</button></a>-->
+    <a href="{% url 'collaborator-create' %}" class="button">Cadastrar novo Colaborador</a>
+{% endblock %}

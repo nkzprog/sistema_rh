@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %} Connecta Hub {% endblock %}</title>
+    <style>
+        /* --- 1. Configurações Globais e Body --- */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box; /* Layout mais fácil */
+    }
+
+    html, body {
+        height: 100%; 
+    }
+
+    body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background-color: #f4f7f6; 
+        color: #333;
+        line-height: 1.6;
+        
+        display: flex;
+        flex-direction: column;
+    }
+
+    a {
+        color: #007bff; 
+        text-decoration: none;
+    }
+
+    header {
+        display: flex;
+        justify-content: space-between; 
+        align-items: center;
+        padding: 1rem 2.5rem;
+        background-color: #ffffff;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        border-bottom: 1px solid #ddd;
+        width: 100%;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+        color: #2c3e50; 
+        font-weight: 600;
+    }
+
+    header div {
+        font-size: 0.9rem;
+        color: #555;
+        display: flex;
+        align-items: center;
+    }
+
+    header div span {
+        margin-right: 15px;
+    }
+
+    header div a {
+        font-weight: bold;
+        margin-left: 8px;
+        padding: 5px 10px;
+        border-radius: 4px;
+        border: 1px solid transparent;
+        transition: all 0.3s ease;
+    }
+
+    header div a[href*="logout"] {
+        color: #e74c3c; 
+        border-color: #e74c3c;
+    }
+    header div a[href*="logout"]:hover {
+        background-color: #e74c3c;
+        color: #fff;
+        text-decoration: none;
+    }
+    header div a[href*="login"],
+    header div a[href*="register"] {
+        color: #007bff;
+        border-color: #007bff;
+    }
+    header div a[href*="login"]:hover,
+    header div a[href*="register"]:hover {
+        background-color: #007bff;
+        color: #fff;
+        text-decoration: none;
+    }
+
+    header hr {
+        display: none;
+    }
+
+    main {
+        width: 100%;
+        max-width: 960px;
+        margin: 2.5rem auto; 
+        padding: 2.5rem;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        flex: 1; 
+    }
+
+    footer {
+        width: 100%;
+        padding: 1.5rem 2.5rem;
+        text-align: center;
+        font-size: 0.9rem;
+        color: #888;
+        background-color: #f9f9f9;
+        border-top: 1px solid #eee;
+    }
+
+    .button {
+        display: inline-block;
+        background-color: #007bff; 
+        color: white;              
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 5px;        
+        font-weight: bold;         
+        border: none;              
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        background-color: #0056b3;
+    }
+
+    .button-delete {
+        display: inline-block;
+        background-color: #f56b6b; 
+        color: white;              
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 5px;        
+        font-weight: bold;         
+        border: none;              
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+        background-color: #d14848;
+    }
+
+    main ul {
+        list-style: none;
+    }
+
+    ul {
+        padding-top: 20px;
+    }
+    
+    </style>
+   
+</head>
+<body>
+    <header>
+        <h1>Portal ConnectaHub</h1>
+        <div>
+            {% if user.is_authenticated %}
+                <span>Olá, {{ user.username }}!</span>
+                <a href="{% url 'logout' %}">Sair</a>
+            {% else %}
+                <a href="{% url 'login' %}">Entrar</a>
+                <a href="{% url 'register' %}">Registrar-se</a>
+            {% endif %}
+        </div>
+        <hr>
+    </header>
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+    <footer>
+
+    </footer>
+</body>
+</html>
